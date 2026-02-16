@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>نظام إدارة المخزن</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>نظام إدارة المخزن</h1>
+
+<div class="container">
+
+    <!-- إضافة منتج -->
+    <div class="add-product">
+        <h2>إضافة منتج جديد</h2>
+        <input type="text" id="productName" placeholder="اسم المنتج">
+        <input type="number" id="productQty" placeholder="الكمية">
+        <input type="number" id="productPrice" placeholder="السعر">
+        <button onclick="addProduct()">➕ إضافة المنتج</button>
+        <br><br>
+
+        <!-- فلترة -->
+        <input type="text" id="filterName" placeholder="فلترة بالاسم" oninput="renderInventory()">
+        <input type="number" id="filterQty" placeholder="فلترة حسب الكمية" oninput="renderInventory()">
+        <br><br>
+
+        <a href="reports.html">📊 عرض التقارير اليومية/الشهرية</a>
+        <button onclick="printInventory()">🖨 طباعة قائمة المنتجات</button>
+    </div>
+
+    <!-- جدول المخزون -->
+    <div class="inventory">
+        <h2>قائمة المنتجات</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>المنتج</th>
+                    <th>الكمية</th>
+                    <th>السعر</th>
+                    <th>تحذير</th>
+                    <th>تعديل</th>
+                    <th>حذف</th>
+                </tr>
+            </thead>
+            <tbody id="inventoryBody"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
